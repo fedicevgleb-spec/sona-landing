@@ -1,5 +1,5 @@
 import styles from "./page.module.css";
-// import Image from 'next/image';
+import Image from 'next/image';
 // import { DownloadSona } from './src/features/downloadSona/DownloadSona';
 import { SonaButton } from "./src/shared/sonaButton/SonaButton";
 // import { FooterNavigation } from './src/entities/footerNavigation';
@@ -36,8 +36,10 @@ export default function Home() {
             <h2 className={styles.videoScreeen__title}>
             Just talk: it looks at your screen when you ask and remembers your context and decisions.
             </h2>
-            <div className={styles.videoScreeen__video}>
-            </div>
+            <Image src="/video_plug.avif" className={styles.videoScreeen__videoPlug} alt="video plug" width={1626} height={999} unoptimized />
+            {/* <div className={styles.videoScreeen__video}>
+             
+            </div> */}
           </div>
         </section>
         <TempGallery />

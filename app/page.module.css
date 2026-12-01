@@ -179,6 +179,17 @@
   }
 }
 
+.videoScreeen__videoPlug {
+  object-fit: contain;
+  width: 100%;
+  height: auto;
+  border-radius: 24px;
+
+  @media (max-width: 1024px) {
+    border-radius: 8px;
+  }
+}
+
 
 .features {
   width: 100%;
