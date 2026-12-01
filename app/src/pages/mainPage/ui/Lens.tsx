@@ -14,19 +14,19 @@ export const Lens = () => {
                 refract={
                     <img
                         // src="/hero_bg_with_clouds.png"
-                        src="/refractions/refraction_hero.avif"
+                        src="/og_2.avif"
                         alt=""
-                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                        style={{ width: "100%", height: "100%", objectFit: "cover", transform: "translateY(-350px)" }}
                     />
                 }
                 behind="#74B6E2"
                 optics={{
-                    strength: 0.2,
-                    depth: 0.9,
-                    curvature: 0.5,
-                    dispersion: 0.35,
-                    bend: 1,
-                    frost: 0.5,
+                    strength: 0.35,
+                    depth: 0.2,
+                    curvature: 0.99,
+                    dispersion: 0.1,
+                    bend: 0.2,
+                    frost: 1,
                 }}
                 style={{ width: '100%', height: '100%' }}
             />

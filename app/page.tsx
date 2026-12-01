@@ -31,15 +31,11 @@ export default function Home() {
         </section>
         {/* Video Screen Section */}
         <section className={styles.videoScreeen}>
-          {/* <MainVideo /> */}
           <div className={styles.videoScreeen__container} id="href-demo">
             <h2 className={styles.videoScreeen__title}>
             Just talk: it looks at your screen when you ask and remembers your context and decisions.
             </h2>
             <Image src="/video_plug.avif" className={styles.videoScreeen__videoPlug} alt="video plug" width={1626} height={999} unoptimized />
-            {/* <div className={styles.videoScreeen__video}>
-             
-            </div> */}
           </div>
         </section>
         <TempGallery />

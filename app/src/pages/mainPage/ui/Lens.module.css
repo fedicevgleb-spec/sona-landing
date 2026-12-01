@@ -1,11 +1,11 @@
 .container {
     position: relative;
-    top: 40%;
-    width: 1000px;
+    top: 30%;
+    width: 1050px;
     aspect-ratio: 1 / 1;
 
     @media (max-width: 1024px) {
-       top: 45%;
+       /* top: 45%; */
     }
 }
 .hero__lens {
@@ -23,7 +23,7 @@
     align-items: center;
     justify-content: start;
     gap: 27px;
-    padding-top: 10%;
+    padding-top: 15%;
     z-index: 1;
 }
 

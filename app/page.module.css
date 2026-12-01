@@ -26,9 +26,6 @@
   text-align: center;
   color: oklch(1 0 0);
 
-  /* @media (max-width: 1024px) {
-    display: flex;
-  } */
 }
 
 .main {
@@ -47,10 +44,10 @@
   /* max-height: 1000px; */
   background:
     /* linear-gradient(to bottom, transparent 75%, oklch(1 0 0) 100%), */
-    url('../public/og_2.avif') no-repeat center center,
+    url('../public/og_2.avif') no-repeat center bottom,
     #74B6E2;
   background-size: cover;
-  background-position: center;
+  background-position: center top;
   background-repeat: no-repeat;
   display: flex;
   flex-direction: column;
@@ -1077,7 +1074,7 @@
   pointer-events: none;
   background:
     linear-gradient(to bottom, transparent 50%, oklch(0 0 0 / 50%) 100%),
-    url('/footer_grass_low2.png') center / cover no-repeat;
+    url('/footer_grass.png') center / cover no-repeat;
 }
 
 .footer__asideText {
