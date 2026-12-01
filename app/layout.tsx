@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
+import {
+  getSiteUrl,
+  siteDescription,
+  siteTitle,
+} from "@/src/shared/config/site";
 import { Header } from "@/src/widgets";
 import "normalize.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sona | Voice OS",
-  description: "Sona is a voice-based operating system that allows you to control your computer with your voice.",
+  metadataBase: getSiteUrl(),
+  title: siteTitle,
+  description: siteDescription,
+  alternates: {
+    canonical: "/",
+  },
   appleWebApp: {
     title: "Sona",
     capable: false,
   },
   openGraph: {
-    title: "Sona | Voice OS",
-    description: "Sona is a voice-based operating system that allows you to control your computer with your voice.",
+    title: siteTitle,
+    description: siteDescription,
+    url: "/",
     siteName: "Sona",
     type: "website",
     locale: "en_US",
@@ -21,10 +31,15 @@ export const metadata: Metadata = {
         url: "/og.png",
         width: 696,
         height: 392,
-        alt: "Your personal voice agent for macOS",
+        alt: siteDescription,
         type: "image/png",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
   },
 };
 

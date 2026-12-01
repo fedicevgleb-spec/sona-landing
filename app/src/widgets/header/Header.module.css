@@ -5,7 +5,7 @@
     transform: translateX(-50%);
     z-index: 99;
     height: 50px;
-    width: 860px;
+    width: 280px;
     border-radius: 999px;
     border-top: 1px solid oklch(1 0 0 / 60%);
     border-left: 1px solid oklch(1 0 0 / 60%);
@@ -14,10 +14,6 @@
         0px 3px 10px 0px oklch(1 0 0 / 0.2) inset,
         1px 1px 10px 0px oklch(1 0 0 / 0.4) inset,
         0px 10px 50px 0px oklch(0 0 0 / 0.1);
-
-    @media (max-width: 1024px) {
-        display: none;
-    }
 }
 
 .header__content {

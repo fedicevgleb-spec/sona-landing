@@ -12,7 +12,6 @@ export const DownloadSona: React.FC<TDownloadSonaProps> = ({
 }) => {
     return (
         <SonaButton
-            onClick={() => { console.log('download') }}
             {...props}
         >
             {showIcon && iconSize === 'small' && (
@@ -26,6 +25,22 @@ export const DownloadSona: React.FC<TDownloadSonaProps> = ({
                 </svg>
             )}
             Download for Mac
+        </SonaButton>
+    );
+};
+
+export const WaitlistButton: React.FC<TDownloadSonaProps> = ({
+    iconSize = 'medium',
+    ...props
+}) => {
+    return (
+        <SonaButton
+            {...props}
+        >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5.97656 11.9531C2.68359 11.9531 0 9.26953 0 5.97656C0 2.67773 2.68359 0 5.97656 0C9.27539 0 11.9531 2.67773 11.9531 5.97656C11.9531 9.26953 9.27539 11.9531 5.97656 11.9531ZM3.11719 5.98242C3.11719 6.28125 3.32812 6.48047 3.63281 6.48047H5.4668V8.32031C5.4668 8.61914 5.67188 8.83594 5.9707 8.83594C6.27539 8.83594 6.48633 8.625 6.48633 8.32031V6.48047H8.32617C8.625 6.48047 8.8418 6.28125 8.8418 5.98242C8.8418 5.67773 8.625 5.4668 8.32617 5.4668H6.48633V3.63281C6.48633 3.32812 6.27539 3.11133 5.9707 3.11133C5.67188 3.11133 5.4668 3.32812 5.4668 3.63281V5.4668H3.63281C3.32812 5.4668 3.11719 5.67773 3.11719 5.98242Z" fill="white" />
+            </svg>
+            Join the waitlist
         </SonaButton>
     );
 };

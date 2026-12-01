@@ -7,4 +7,5 @@ export const PLATES_DATA = [
     { label: 'Jira', icon: '/services/jira.png' },
     { label: 'Gmail', icon: '/services/gmail.png' },
     { label: 'Notion', icon: '/services/notion.png' },
+    { label: 'Video', icon: '/services/video.png' },
   ]

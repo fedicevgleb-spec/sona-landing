@@ -1,0 +1,189 @@
+.header {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 99;
+    height: 50px;
+    width: 860px;
+    border-radius: 999px;
+    border-top: 1px solid oklch(1 0 0 / 60%);
+    border-left: 1px solid oklch(1 0 0 / 60%);
+    border-bottom: 1px solid oklch(1 0 0 / 40%);
+    box-shadow:
+        0px 3px 10px 0px oklch(1 0 0 / 0.2) inset,
+        1px 1px 10px 0px oklch(1 0 0 / 0.4) inset,
+        0px 10px 50px 0px oklch(0 0 0 / 0.1);
+
+    @media (max-width: 1024px) {
+        display: none;
+    }
+}
+
+.header__content {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 5px;
+    position: absolute;
+    inset: 0;
+}
+
+.header__logoBlock {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header__logoText {
+    display: flex;
+    height: max-content;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.header__logoText p {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 16px;
+    color: oklch(1 0 0);
+}
+
+.header__logoText span {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 8px;
+    color: oklch(1 0 0 / 0.5);
+}
+
+.header__navList {
+    display: flex;
+    align-items: stretch;
+    gap: 4px;
+    list-style: none;
+    height: 100%;
+}
+
+
+.header__navList li {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.header__navListSublist {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    min-width: 140px;
+    padding: 4px;
+    backdrop-filter: blur(10px) saturate(120%);
+    box-shadow: 0px 3px 10px 0px oklch(1 0 0 / 0.2) inset, 0px 20px 30px 0px oklch(0 0 0 / 0.1);
+    border-top: 1px solid oklch(1 0 0 / 60%);
+    border-left: 1px solid oklch(1 0 0 / 60%);
+    border-radius: 20px;
+    background: oklch(1 0 0 / 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* `display: flex` above would override the UA `[hidden] { display: none }` */
+.header__navListSublist[hidden] {
+    display: none;
+}
+
+.header__navListSublistLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    color: oklch(1 0 0);
+    text-decoration: none;
+    transition: background 0.15s ease;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: 0.3px;
+    border: 1px solid transparent;
+}
+
+.header__navListSublistLink:hover {
+    box-shadow: 0px 3px 10px 0px oklch(1 0 0 / 0.2) inset, 0px 20px 50px 0px oklch(0 0 0 / 0.1);
+    border: 1px solid oklch(1 0 0 / 0.6);
+    backdrop-filter: blur(10px) saturate(120%);
+}
+
+.header__navListButton {
+    padding: 0 20px;
+    width: max-content;
+    font-weight: 500;
+    min-height: 100%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    color: oklch(1 0 0) !important;
+}
+
+/* .header__navLink {
+    position: relative;
+    border-radius: 999px;
+    color: oklch(1 0 0) !important;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 20px;
+    min-height: 100%;
+    box-shadow:
+    0px 3px 10px 0px oklch(1 0 0 / 0.2) inset,
+    1px 1px 10px 0px oklch(1 0 0 / 0.4) inset,
+    0px 10px 50px 0px oklch(0 0 0 / 0.1);
+    backdrop-filter: blur(10px) saturate(120%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.header__navLink::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    padding: 1px;
+    background: linear-gradient(30.32deg, oklch(1 0 0 / 0.1) -0.02%, oklch(1 0 0 / 0.6) 15%, oklch(1 0 0 / 0.6) 70%, oklch(1 0 0 / 0.1) 99.02%);
+    -webkit-mask:
+        linear-gradient(oklch(1 0 0) 0 0) content-box,
+        linear-gradient(oklch(1 0 0) 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+} */
+
+.header__actionButton {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0 20px;
+    min-height: 100%;
+    width: max-content;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow:
+        0px 3px 10px 0px oklch(1 0 0 / 0.2) inset,
+        1px 1px 10px 0px oklch(1 0 0 / 0.4) inset,
+        0px 10px 50px 0px oklch(0 0 0 / 0.1);
+}

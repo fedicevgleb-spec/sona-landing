@@ -26,12 +26,15 @@ export const Tabs: React.FC<ITabsProps> = ({ items, value, onChange }) => {
     }, [value, items]);
 
     return (
-        <div className={`${styles.tabs__appearance} ${styles.tabs}`}>
+        <div className={`${styles.tabs__appearance} ${styles.tabs}`} role="tablist">
             {items.map((item) => {
                 const isActive = item.value === value;
                 return (
                     <button
                         key={item.value}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
                         className={`${styles.tabs__item} ${isActive ? styles.tabs__item_active : ''}`}
                         ref={isActive ? activeItemRef : undefined}
                         onClick={() => {
@@ -43,7 +46,7 @@ export const Tabs: React.FC<ITabsProps> = ({ items, value, onChange }) => {
                     </button>
                 )
             })}
-            <span className={styles.tabs__highlight} ref={highlightRef} />
+            <span className={styles.tabs__highlight} ref={highlightRef} aria-hidden="true" />
         </div>
     );
 };
