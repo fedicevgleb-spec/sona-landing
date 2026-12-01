@@ -823,8 +823,8 @@
   backdrop-filter: blur(10px) saturate(120%);
 
   @media (max-width: 900px) {
-   border-radius: 0 0 20px 20px;
-   padding: 90px 20px 20px;
+    border-radius: 0 0 20px 20px;
+    padding: 90px 20px 20px;
   }
 }
 
@@ -892,6 +892,10 @@
   line-height: 100%;
   letter-spacing: 0.3px;
   max-width: auto !important;
+
+  @media (max-width: 500px) {
+    text-align: center;
+  }
 }
 
 .footer__ctaCard>span {
@@ -926,7 +930,7 @@
 
 .footer__accessStages svg {
   @media (max-width: 800px) {
-   transform: rotate(90deg);
+    transform: rotate(90deg);
   }
 }
 
@@ -1056,14 +1060,17 @@
   @media (max-width: 1250px) {
     font-size: 300px;
     left: 51%;
-    top: 45%;
+    top: 41%;
   }
+
   @media (max-width: 1000px) {
     font-size: 200px;
-    top: 50%;
+    top: 45%;
   }
+
   @media (max-width: 500px) {
     font-size: 150px;
+    top: 47%;
   }
 }
 
@@ -1090,6 +1097,7 @@
   @media (max-width: 1250px) {
     font-size: 40px;
   }
+
   @media (max-width: 1000px) {
     font-size: 30px;
   }
@@ -1105,6 +1113,11 @@
   gap: 50px;
   z-index: 1;
   position: relative;
+
+  @media (max-width: 660px) {
+
+    gap: 50px;
+  }
 }
 
 .footer__copyright {
@@ -1118,10 +1131,50 @@
   bottom: -35px;
   z-index: 2;
 }
-.footer__copyrightTemp {
-  font-weight: 400;
-  font-size: 14px;
+
+.footer__navContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  @media (max-width: 660px) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 24px;
+  }
+}
+
+.footer__navList {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+
+  @media (max-width: 660px) {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
+
+.footer__navList a {
+  font-weight: 500;
+  font-size: 16px;
   line-height: 100%;
   letter-spacing: -1%;
-  color: oklch(1 0 0 / 70%);
+
+}
+
+.footer__copyrightTemp {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: -1%;
+  color: oklch(1 0 0 / 100%);
 }
