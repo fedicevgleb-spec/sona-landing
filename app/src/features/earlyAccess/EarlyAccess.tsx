@@ -1,5 +1,5 @@
 "use client";
-import { type FormEvent, useEffect, useId, useState } from "react";
+import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { WaitlistButton } from "../downloadSona/DownloadSona";
 import styles from "./EarlyAccess.module.css";
 
@@ -7,9 +7,13 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type FormStatus = "idle" | "error" | "submitting" | "success";
 
+const TAP_SLOP_PX = 12;
+
 export const EarlyAccess = () => {
   const messageId = useId();
   const emailId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+  const isSubmittingRef = useRef(false);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -17,8 +21,13 @@ export const EarlyAccess = () => {
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (status === "submitting" || status === "success") {
+    if (isSubmittingRef.current || status === "submitting" || status === "success") {
       return;
+    }
+
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && event.currentTarget.contains(active)) {
+      active.blur();
     }
 
     const trimmedEmail = email.trim();
@@ -35,6 +44,7 @@ export const EarlyAccess = () => {
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus("submitting");
     setErrorMessage("");
 
@@ -56,8 +66,75 @@ export const EarlyAccess = () => {
     } catch {
       setStatus("error");
       setErrorMessage("Something went wrong. Try again.");
+    } finally {
+      isSubmittingRef.current = false;
     }
   };
+
+  useEffect(() => {
+    const form = formRef.current;
+    const button = form?.querySelector("button");
+    if (!form || !button) {
+      return;
+    }
+
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    const onTouchStart = (event: TouchEvent) => {
+      if (button.disabled || event.touches.length !== 1) {
+        tracking = false;
+        return;
+      }
+
+      const touch = event.touches[0];
+      startX = touch.clientX;
+      startY = touch.clientY;
+      tracking = true;
+      // Keep iOS from spending this tap on blur, keyboard dismiss, or the
+      // backdrop-filter hit target. The click that would follow is dropped.
+      event.preventDefault();
+    };
+
+    const onTouchEnd = (event: TouchEvent) => {
+      if (!tracking) {
+        return;
+      }
+      tracking = false;
+
+      if (button.disabled) {
+        return;
+      }
+
+      const touch = event.changedTouches[0];
+      if (!touch) {
+        return;
+      }
+
+      const moved = Math.hypot(touch.clientX - startX, touch.clientY - startY);
+      if (moved > TAP_SLOP_PX) {
+        return;
+      }
+
+      event.preventDefault();
+      form.requestSubmit(button);
+    };
+
+    const onTouchCancel = () => {
+      tracking = false;
+    };
+
+    button.addEventListener("touchstart", onTouchStart, { passive: false });
+    button.addEventListener("touchend", onTouchEnd, { passive: false });
+    button.addEventListener("touchcancel", onTouchCancel);
+
+    return () => {
+      button.removeEventListener("touchstart", onTouchStart);
+      button.removeEventListener("touchend", onTouchEnd);
+      button.removeEventListener("touchcancel", onTouchCancel);
+    };
+  }, []);
 
   useEffect(() => {
     if (status !== "success") {
@@ -85,7 +162,7 @@ export const EarlyAccess = () => {
   const isLocked = isSuccess || isSubmitting;
 
   return (
-    <form className={styles.form} noValidate onSubmit={handleSubmit}>
+    <form ref={formRef} className={styles.form} noValidate onSubmit={handleSubmit}>
       <div className={styles.form__row}>
         <label htmlFor={emailId} className={styles.form__label}>
           Email

@@ -9,7 +9,7 @@ const Glass = dynamic(() => import('@samasante/liquid-glass').then(mod => mod.Gl
 export const Lens = () => {
     return (
         <div className={styles.container}>
-            <Glass
+            {/* <Glass
                 radius={999}
                 refract={
                     <img
@@ -29,7 +29,7 @@ export const Lens = () => {
                     frost: 1,
                 }}
                 style={{ width: '100%', height: '100%' }}
-            />
+            /> */}
             <div className={styles.hero__lens}>
                 <div className={styles.hero__lensContent}>
                     <p className={styles.hero__description}>
