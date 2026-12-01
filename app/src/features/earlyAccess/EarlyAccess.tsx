@@ -5,7 +5,7 @@ import styles from "./EarlyAccess.module.css";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type FormStatus = "idle" | "error" | "success";
+type FormStatus = "idle" | "error" | "submitting" | "success";
 
 export const EarlyAccess = () => {
   const messageId = useId();
@@ -14,8 +14,12 @@ export const EarlyAccess = () => {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (status === "submitting" || status === "success") {
+      return;
+    }
 
     const trimmedEmail = email.trim();
 
@@ -31,9 +35,27 @@ export const EarlyAccess = () => {
       return;
     }
 
-    console.log(trimmedEmail);
-    setStatus("success");
+    setStatus("submitting");
     setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/early-access", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail }),
+      });
+
+      if (!response.ok) {
+        setStatus("error");
+        setErrorMessage("Something went wrong. Try again.");
+        return;
+      }
+
+      setStatus("success");
+    } catch {
+      setStatus("error");
+      setErrorMessage("Something went wrong. Try again.");
+    }
   };
 
   const handleEmailChange = (value: string) => {
@@ -46,6 +68,8 @@ export const EarlyAccess = () => {
 
   const isSuccess = status === "success";
   const isError = status === "error";
+  const isSubmitting = status === "submitting";
+  const isLocked = isSuccess || isSubmitting;
 
   return (
     <form className={styles.form} noValidate onSubmit={handleSubmit}>
@@ -60,15 +84,15 @@ export const EarlyAccess = () => {
           placeholder="Enter your email"
           className={`${styles.form__input} ${isError ? styles.form__input_error : ""}`}
           value={email}
-          disabled={isSuccess}
+          disabled={isLocked}
           aria-invalid={isError}
-          aria-describedby={status === "idle" ? undefined : messageId}
+          aria-describedby={isError || isSuccess ? messageId : undefined}
           onChange={(event) => handleEmailChange(event.target.value)}
         />
         <WaitlistButton
           appearance="blue"
           className={styles.form__button}
-          disabled={isSuccess}
+          disabled={isLocked}
         />
       </div>
       {isError && (
