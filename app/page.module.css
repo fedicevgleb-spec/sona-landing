@@ -1032,7 +1032,7 @@
   position: absolute;
   width: 100%;
   max-width: 1440px;
-  top: 45%;
+  top: 30%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-weight: 700;
@@ -1051,10 +1051,11 @@
   }
   @media (max-width: 1000px) {
     font-size: 200px;
+    top: 37%;
   }
   @media (max-width: 500px) {
     font-size: 150px;
-    top: 50%;
+    top: 40%;
   }
 }
 
@@ -1065,7 +1066,7 @@
   pointer-events: none;
   background:
     linear-gradient(to bottom, transparent 50%, oklch(0 0 0 / 50%) 100%),
-    url('/footer_grass.png') center / cover no-repeat;
+    url('/footer_grass_low2.png') center / cover no-repeat;
 }
 
 .footer__asideText {

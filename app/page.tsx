@@ -1,9 +1,9 @@
 import styles from "./page.module.css";
-import Image from 'next/image';
+// import Image from 'next/image';
 // import { DownloadSona } from './src/features/downloadSona/DownloadSona';
 import { SonaButton } from "./src/shared/sonaButton/SonaButton";
 // import { FooterNavigation } from './src/entities/footerNavigation';
-import { Plates } from './src/pages/mainPage';
+// import { Plates } from './src/pages/mainPage';
 import { Lens } from './src/pages/mainPage/ui/Lens';
 import { EarlyAccess } from './src/features/earlyAccess/EarlyAccess';
 import { TempGallery } from './src/widgets/tempGallery/tempGallery';
