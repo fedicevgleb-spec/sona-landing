@@ -1,5 +1,5 @@
 "use client";
-import { type FormEvent, useId, useState } from "react";
+import { type FormEvent, useEffect, useId, useState } from "react";
 import { WaitlistButton } from "../downloadSona/DownloadSona";
 import styles from "./EarlyAccess.module.css";
 
@@ -51,12 +51,25 @@ export const EarlyAccess = () => {
         return;
       }
 
+      setEmail("");
       setStatus("success");
     } catch {
       setStatus("error");
       setErrorMessage("Something went wrong. Try again.");
     }
   };
+
+  useEffect(() => {
+    if (status !== "success") {
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setStatus("idle");
+    }, 3000);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [status]);
 
   const handleEmailChange = (value: string) => {
     setEmail(value);

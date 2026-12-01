@@ -1032,7 +1032,7 @@
   position: absolute;
   width: 100%;
   max-width: 1440px;
-  top: 30%;
+  top: 40%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-weight: 700;
@@ -1048,14 +1048,14 @@
   @media (max-width: 1250px) {
     font-size: 300px;
     left: 51%;
+    top: 45%;
   }
   @media (max-width: 1000px) {
     font-size: 200px;
-    top: 37%;
+    top: 50%;
   }
   @media (max-width: 500px) {
     font-size: 150px;
-    top: 40%;
   }
 }
 
