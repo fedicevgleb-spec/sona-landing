@@ -14,7 +14,7 @@ export const Lens = () => {
                 refract={
                     <img
                         // src="/hero_bg_with_clouds.png"
-                        src="/refractions/refraction_hero.png"
+                        src="/refractions/refraction_hero.avif"
                         alt=""
                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     />

@@ -41,7 +41,13 @@
     }
 }
 
+.section__lists {
+    width: 100%;
+    display: grid;
+}
+
 .section__list {
+    grid-area: 1 / 1;
     width: 100%;
     display: flex;
     align-items: stretch;
@@ -59,7 +65,9 @@
 }
 
 .section__list_inactive {
-    display: none;
+    /* display: none; */
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .section__someText {
@@ -72,10 +80,7 @@
 }
 
 .section__tabsContainer {
-    @media (max-width: 900px) {
-        position: sticky;
-        top: 10px;
-    }
+   
 }
 
 
