@@ -4,6 +4,7 @@ export function GET() {
   const origin = getSiteUrl();
   const home = new URL("/", origin).toString();
   const waitlist = new URL("/#waitlist", origin).toString();
+  const privacy = new URL("/privacy", origin).toString();
   const sitemap = new URL("/sitemap.xml", origin).toString();
 
   const body = `# Sona
@@ -20,6 +21,7 @@ Early access is a waitlist. On December 12, Sona emails access. That access is 1
 
 - [Home](${home}): An AI layer on top of your screen
 - [Early access](${waitlist}): Join the waitlist
+- [Privacy Policy](${privacy}): How Sona Voice OS handles personal data on sonavoiceos.com and the waitlist
 
 ## Who it's for
 

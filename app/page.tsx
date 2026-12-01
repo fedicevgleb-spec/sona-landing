@@ -93,7 +93,7 @@ export default function Home() {
                 No credit card required
               </SonaButton>
               <span className={styles.footer__creditCardDescription}>
-                We'll only use your email to send you access and product updates. See our <Link href="https://docs.google.com/document/d/1cF2TGXpt9lDOw6jKvGcB1YzG7Fayhcxm-CKSg08jOHU/edit?usp=sharing" target="_blank" style={{ textDecoration: 'underline' }}>Privacy Policy.</Link>
+                We'll only use your email to send you access and product updates. See our <Link href="/privacy" style={{ textDecoration: 'underline' }}>Privacy Policy.</Link>
               </span>
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function Home() {
               <nav>
                 <ul className={styles.footer__navList}>
                   <li>
-                    <Link href="https://docs.google.com/document/d/1cF2TGXpt9lDOw6jKvGcB1YzG7Fayhcxm-CKSg08jOHU/edit?usp=sharing" target="_blank">
+                    <Link href="/privacy">
                       Privacy Policy
                     </Link>
                   </li>

@@ -1,12 +1,19 @@
 'use client';
 import styles from './Header.module.css';
 import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { WaitlistButton } from '@/src/features/downloadSona/DownloadSona';
 import dynamic from 'next/dynamic';
 const Glass = dynamic(() => import('@samasante/liquid-glass').then(mod => mod.Glass), { ssr: false });
 
 
 export const Header = () => {
+    const pathname = usePathname();
+    if (pathname === '/privacy') {
+        return null;
+    }
+
     return (
         <header className={styles.header}>
             <Glass
@@ -32,15 +39,15 @@ export const Header = () => {
             />
             <div className={styles.header__content}>
                 {/* Logo block */}
-                <div className={styles.header__logoBlock}>
-                    <Image src="/sona_main_logo.png" alt="logo" width={40} height={40} unoptimized />
+                <Link href="/" className={styles.header__logoBlock}>
+                    <Image src="/sona_main_logo.png" alt="" width={40} height={40} unoptimized />
                     <div className={styles.header__logoText}>
                         <p className="">Sona</p>
                         <span>Voice OS</span>
                     </div>
-                </div>
+                </Link>
                 {/* Action */}
-                <WaitlistButton appearance='blue' className={styles.header__actionButton} iconSize='small' href="#waitlist" />
+                <WaitlistButton appearance='blue' className={styles.header__actionButton} iconSize='small' href="/#waitlist" />
             </div>
         </header>
     );

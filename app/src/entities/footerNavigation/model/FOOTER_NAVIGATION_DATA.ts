@@ -38,7 +38,7 @@ export const FOOTER_NAVIGATION_DATA: IFooterNavigationItem[] = [
   {
     label: 'Legal',
     links: [
-        {label: 'Privacy', href: '/privacy', target: '_blank'},
+        {label: 'Privacy', href: '/privacy'},
         {label: 'Security', href: '/security', target: '_blank'},
         {label: 'Terms of Use', href: '/terms', target: '_blank'},
     ]
