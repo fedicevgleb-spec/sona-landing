@@ -15,7 +15,7 @@ Sona VoiceOS is an AI layer on top of your Mac screen. Just talk: it looks at yo
 
 Hold a key to dictate when you only need text. Sona's dictation learns your voice, your words, and your terms.
 
-Early access is a waitlist. On December 12, Sona emails access. That access is 14 days of full use, free, and does not require a credit card. The email is used only to send access and product updates. Feedback goes straight to the team.
+Early access is a waitlist. On December 23, Sona emails access. That access is 14 days of full use, free, and does not require a credit card. The email is used only to send access and product updates. Feedback goes straight to the team.
 
 ## Pages
 

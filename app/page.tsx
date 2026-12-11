@@ -69,7 +69,7 @@ export default function Home() {
               <div className={styles.footer__rightSemiColumn} aria-hidden="true"></div>
               <div className={`${styles.footer__rightSemiColumn} ${styles.footer__rightSemiColumn_big}`} aria-hidden="true"></div>
               <span>2</span>
-              On <b>December 12,</b> we'll email you access
+              On <b>December 23,</b> we'll email you access
             </div>
             <svg width="17" height="20" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M0.300049 9.7C0.134363 9.7 4.88162e-05 9.83431 4.88162e-05 10C4.88162e-05 10.1657 0.134363 10.3 0.300049 10.3V10V9.7ZM0.300049 10V10.3H13.6V10V9.7H0.300049V10ZM16.3 10L13.3 8.26795V11.7321L16.3 10Z" fill="white" />
